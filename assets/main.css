@@ -14,17 +14,6 @@
     outline: 2px solid var(--md-sys-color-primary);
     outline-offset: 2px;
   }
-
-  /* Keeps the blog measure near 65-75 characters at the 22px body size, without
-     shrinking the figures Goldmark wraps in their own <p>. */
-  .blog-content > p:not(:has(picture, img)),
-  .blog-content > ul,
-  .blog-content > ol,
-  .blog-content > h2,
-  .blog-content > h3,
-  .blog-content > h4 {
-    max-width: 68ch;
-  }
 }
 
 /* M3 leans on motion for its state layers, but the transition-colors utilities in
