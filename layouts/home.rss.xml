@@ -1,0 +1,3 @@
+{{- /* The site-wide feed carries blog posts only: the default would also list the 404,
+Experience, and Projects pages. */ -}}
+{{- partial "rss.xml" (dict "page" . "pages" (where site.RegularPages "Section" "blog")) -}}

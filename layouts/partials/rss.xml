@@ -1,0 +1,37 @@
+{{- /* Shared RSS 2.0 body for the home and /blog feeds, adapted from Hugo's embedded rss.xml.
+Takes a dict of `page` (the page the feed belongs to) and `pages` (its items). Hugo's default
+section feed only lists a section's direct children, which drops every post in
+/blog/simple-database/, so the callers pass their own page lists. */ -}}
+{{- $page := .page -}}
+{{- $pages := .pages.ByDate.Reverse -}}
+{{- /* The home feed is the blog feed under another URL, so it takes the blog's name. */ -}}
+{{- $about := cond $page.IsHome (site.GetPage "/blog") $page -}}
+{{- $title := "Adam Comer — Blog" -}}
+{{- if ne $about.Path "/blog" }}{{ $title = printf "%s — Adam Comer" $about.LinkTitle }}{{ end -}}
+{{- $limit := site.Config.Services.RSS.Limit -}}
+{{- if ge $limit 1 }}{{ $pages = $pages | first $limit }}{{ end -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ $title }}</title>
+    <link>{{ $about.Permalink }}</link>
+    <description>{{ $about.Description }}</description>
+    <generator>Hugo</generator>
+    <language>{{ site.Language.Locale }}</language>
+    {{- with $pages }}
+    <lastBuildDate>{{ (index .ByLastmod.Reverse 0).Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    {{- end }}
+    {{- with $page.OutputFormats.Get "RSS" }}
+    {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
+    {{- end }}
+    {{- range $pages }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <guid>{{ .Permalink }}</guid>
+      <description>{{ .Summary | transform.XMLEscape | safeHTML }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

@@ -1,0 +1,2 @@
+{{- /* Recursive, so posts in subsections such as /blog/simple-database/ are included. */ -}}
+{{- partial "rss.xml" (dict "page" . "pages" .RegularPagesRecursive) -}}
