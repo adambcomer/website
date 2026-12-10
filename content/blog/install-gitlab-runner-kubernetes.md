@@ -10,6 +10,11 @@ updateDate: 2020-07-19T05:20:54+0000
 createDate: 2019-02-02T02:57:00+0000
 image: 'images/blog/post-1-cover.jpeg'
 imageAlt: 'Gitlab logo on purple background'
+deprecated:
+  "This guide is out of date and kept for reference. GitLab has since replaced runner registration
+  tokens, and Kubernetes no longer uses Docker as its container runtime, so these steps may not
+  work. See GitLab's [official guide](https://docs.gitlab.com/runner/install/kubernetes/) for
+  current instructions."
 ---
 
 Using [CI/CD Systems](https://en.wikipedia.org/wiki/Continuous_integration) to quickly build and

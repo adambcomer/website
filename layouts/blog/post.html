@@ -11,6 +11,32 @@
         {{ $date := time.AsTime .Params.updateDate }} Updated {{ $date.Format "Jan 02, 2006" }}
       </p>
 
+      {{- /* Set `deprecated` in a post's front matter (Markdown) to flag it as out of date. */ -}}
+      {{ with .Params.deprecated }}
+      <aside
+        class="flex gap-4 mt-16 p-6 error-container on-error-container-text corner-large"
+        aria-label="Deprecated article"
+      >
+        <svg
+          class="shrink-0"
+          xmlns="http://www.w3.org/2000/svg"
+          height="24"
+          viewBox="0 -960 960 960"
+          width="24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="m40-120 440-760 440 760H40Zm138-80h604L480-720 178-200Zm302-40q17 0 28.5-11.5T520-280q0-17-11.5-28.5T480-320q-17 0-28.5 11.5T440-280q0 17 11.5 28.5T480-240Zm-40-120h80v-200h-80v200Zm40-100Z"
+          />
+        </svg>
+        <div>
+          <p class="title-medium">Deprecated</p>
+          <p class="body-large mt-1 [&_a]:underline">{{ . | markdownify }}</p>
+        </div>
+      </aside>
+      {{ end }}
+
       <!-- prettier-ignore -->
       {{- /* The cover is the LCP element on every post, so it is fetched eagerly. */ -}}
       {{ $image := resources.Get .Params.image }}
