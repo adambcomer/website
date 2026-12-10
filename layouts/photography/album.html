@@ -18,16 +18,17 @@
       </div>
 
       <div>
-        {{ with resources.Get .Params.photos }} {{ with . | transform.Unmarshal }}
+        {{- /* The grid of thumbnails opens one native dialog element (a modal lightbox) holding
+        every photo as a hidden slide. showModal() makes the rest of the page inert, so focus stays
+        in the lightbox, and Escape closes it. */ -}} {{ with resources.Get .Params.photos }} {{
+        with . | transform.Unmarshal }} {{ $photos := . }}
         <div class="grid grid-cols-3 gap-px md:gap-1">
-          {{ range $i, $p := . }} {{ $modalId := print "modal_" $i }} {{ $modalLabelId := print
-          "modal_label_" $i }} {{ $fallbackSrcset := "" }} {{ range .sources }}{{ if eq .type
-          "image/jpeg" }}{{ $fallbackSrcset = delimit .srcset ", " }}{{ end }}{{ end }}
+          {{ range $i, $p := $photos }} {{ $fallbackSrcset := "" }} {{ range .sources }}{{ if eq
+          .type "image/jpeg" }}{{ $fallbackSrcset = delimit .srcset ", " }}{{ end }}{{ end }}
           <button
             class="photo aspect-square cursor-pointer"
-            tabindex="0"
-            aria-expanded="false"
-            aria-controls="{{ $modalId }}"
+            aria-haspopup="dialog"
+            aria-controls="lightbox"
             aria-label="Open full sized image for '{{ .alt }}'"
           >
             <picture>
@@ -47,17 +48,74 @@
               />
             </picture>
           </button>
+          {{ end }}
+        </div>
+
+        <dialog
+          id="lightbox"
+          class="fixed inset-0 m-0 w-full h-full max-w-none max-h-none p-1 border-0 bg-transparent overflow-hidden open:flex backdrop:bg-black/70"
+        >
           <div
-            id="{{ $modalId }}"
-            class="modal hidden fixed flex left-0 right-0 top-0 bottom-0 bg-black/70 p-1"
-            aria-modal="true"
-            aria-labelledby="{{ $modalLabelId }}"
-            role="dialog"
-            tabindex="-1"
+            class="w-fit max-w-screen-2xl mx-auto max-h-[calc(100%-32px)] my-auto surface on-surface-text p-4 2xl:p-8 rounded-xl"
           >
-            <div
-              class="modal-content w-fit max-w-screen-2xl mx-auto max-h-[calc(100%-32px)] my-auto surface p-4 2xl:p-8 rounded-xl"
-            >
+            <div class="flex items-center h-10 mb-2">
+              <p
+                class="lightbox-counter flex-1 label-large on-surface-variant-text"
+                aria-live="polite"
+              ></p>
+              <button
+                class="lightbox-prev p-2 corner-full cursor-pointer hover:surface-container-highest transition-colors duration-200"
+                aria-label="Previous photo"
+              >
+                <svg
+                  class="on-surface-fill"
+                  xmlns="http://www.w3.org/2000/svg"
+                  height="24"
+                  viewBox="0 -960 960 960"
+                  width="24"
+                  aria-hidden="true"
+                >
+                  <path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z" />
+                </svg>
+              </button>
+              <button
+                class="lightbox-next p-2 corner-full cursor-pointer hover:surface-container-highest transition-colors duration-200"
+                aria-label="Next photo"
+              >
+                <svg
+                  class="on-surface-fill"
+                  xmlns="http://www.w3.org/2000/svg"
+                  height="24"
+                  viewBox="0 -960 960 960"
+                  width="24"
+                  aria-hidden="true"
+                >
+                  <path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z" />
+                </svg>
+              </button>
+              <button
+                class="lightbox-close ml-2 p-2 corner-full cursor-pointer hover:surface-container-highest transition-colors duration-200"
+                aria-label="Close"
+                autofocus
+              >
+                <svg
+                  class="on-surface-fill"
+                  xmlns="http://www.w3.org/2000/svg"
+                  height="24"
+                  viewBox="0 -960 960 960"
+                  width="24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            {{ range $i, $p := $photos }} {{ $fallbackSrcset := "" }} {{ range .sources }}{{ if eq
+            .type "image/jpeg" }}{{ $fallbackSrcset = delimit .srcset ", " }}{{ end }}{{ end }}
+            <figure class="lightbox-slide" aria-labelledby="lightbox_label_{{ $i }}" hidden>
               <picture>
                 {{ range .sources }} {{ $srcset := delimit .srcset ", " }}
                 <source type="{{ .type }}" srcset="{{ $srcset }}" sizes="100vw" />
@@ -67,71 +125,102 @@
                   srcset="{{ $fallbackSrcset }}"
                   sizes="100vw"
                   alt="{{ .alt }}"
-                  class="object-contain w-full max-h-[calc(100vh-32px-2rem-0.5rem-0.5rem-60px)] 2xl:max-h-[calc(100vh-32px-4rem-0.5rem-0.5rem-60px)]"
+                  class="object-contain w-full max-h-[calc(100vh-32px-2rem-0.5rem-0.5rem-60px-48px)] 2xl:max-h-[calc(100vh-32px-4rem-0.5rem-0.5rem-60px-48px)]"
                   height="{{ .srcHeight }}"
                   width="{{ .srcWidth }}"
                   loading="lazy"
                   decoding="async"
                 />
               </picture>
-              <div class="mt-2">
-                <h3 id="{{ $modalLabelId }}" class="title-medium">{{ .header }}</h3>
-                <h4 class="label-medium">{{ .subheader }}</h4>
-                <div class="body-small">
+              <figcaption class="mt-2">
+                <h2 id="lightbox_label_{{ $i }}" class="title-medium">{{ .header }}</h2>
+                <p class="label-medium">{{ .subheader }}</p>
+                <p class="body-small">
                   This work is licensed under
                   <a
                     href="https://creativecommons.org/licenses/by-nc/4.0/"
                     class="primary-text underline hover:secondary-text transition-colors duration-200"
                     >CC BY-NC 4.0</a
                   >.
-                </div>
-              </div>
-            </div>
+                </p>
+              </figcaption>
+            </figure>
+            {{ end }}
           </div>
-          {{ end }}
-        </div>
+        </dialog>
 
         <script>
-          const modals = Array.from(document.querySelectorAll('.photo')).map((photo) => ({
-            photo: photo,
-            modal: photo.nextElementSibling
-          }))
+          ;(() => {
+            const dialog = document.getElementById('lightbox')
+            const thumbs = Array.from(document.querySelectorAll('.photo'))
+            const slides = Array.from(dialog.querySelectorAll('.lightbox-slide'))
+            const counter = dialog.querySelector('.lightbox-counter')
+            let current = 0
 
-          modals.forEach(({ photo, modal }) => {
-            photo.addEventListener('click', () => {
-              modal.classList.remove('hidden')
-              document.body.classList.add('overflow-hidden')
-              photo.setAttribute('aria-expanded', 'true')
-              modal.focus()
-            })
-            photo.addEventListener('keydown', (e) => {
-              if (e.keyCode === 13) {
-                photo.nextElementSibling.classList.remove('hidden')
+            // Shows slide i, wrapping past either end.
+            const show = (i) => {
+              slides[current].hidden = true
+              current = (i + slides.length) % slides.length
+              slides[current].hidden = false
+              dialog.setAttribute(
+                'aria-labelledby',
+                slides[current].getAttribute('aria-labelledby')
+              )
+              counter.textContent = `${current + 1} of ${slides.length}`
+            }
+
+            thumbs.forEach((thumb, i) =>
+              thumb.addEventListener('click', () => {
+                show(i)
+                dialog.showModal()
                 document.body.classList.add('overflow-hidden')
-                photo.setAttribute('aria-expanded', 'true')
-                modal.focus()
-              }
+              })
+            )
+
+            // Focus goes back to the thumbnail of the photo last shown, which may not be the one
+            // that opened the lightbox, and the page scrolls to it.
+            dialog.addEventListener('close', () => {
+              document.body.classList.remove('overflow-hidden')
+              thumbs[current].focus()
             })
 
-            modal.addEventListener('click', () => {
-              modal.classList.add('hidden')
-              document.body.classList.remove('overflow-hidden')
-              photo.setAttribute('aria-expanded', 'false')
+            dialog
+              .querySelector('.lightbox-prev')
+              .addEventListener('click', () => show(current - 1))
+            dialog
+              .querySelector('.lightbox-next')
+              .addEventListener('click', () => show(current + 1))
+            dialog.querySelector('.lightbox-close').addEventListener('click', () => dialog.close())
+
+            // The dialog fills the viewport, so a click that lands on it rather than inside the
+            // photo panel is a click on the dimmed area around the panel.
+            dialog.addEventListener('click', (e) => {
+              if (e.target === dialog) dialog.close()
             })
-            modal.addEventListener('keydown', (e) => {
-              if (e.keyCode === 27) {
-                modal.classList.add('hidden')
-                document.body.classList.remove('overflow-hidden')
-                photo.setAttribute('aria-expanded', 'false')
-              }
+
+            dialog.addEventListener('keydown', (e) => {
+              if (e.key === 'ArrowLeft') show(current - 1)
+              else if (e.key === 'ArrowRight') show(current + 1)
             })
-            modal
-              .querySelector('.modal-content')
-              .addEventListener('click', (e) => e.stopPropagation())
-          })
+
+            // A horizontal swipe of 50px or more changes photo; multi-touch (pinch zoom) is ignored.
+            let startX = null
+            dialog.addEventListener(
+              'touchstart',
+              (e) => {
+                startX = e.touches.length === 1 ? e.touches[0].clientX : null
+              },
+              { passive: true }
+            )
+            dialog.addEventListener('touchend', (e) => {
+              if (startX === null) return
+              const dx = e.changedTouches[0].clientX - startX
+              startX = null
+              if (Math.abs(dx) >= 50) show(dx < 0 ? current + 1 : current - 1)
+            })
+          })()
         </script>
-        {{ end }} {{ else }} {{ errorf "Unable to get page resource %q"
-        "photography/2024/october/photos.json" }} {{ end }}
+        {{ end }} {{ else }} {{ errorf "Unable to get page resource %q" $.Params.photos }} {{ end }}
       </div>
     </main>
 
