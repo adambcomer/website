@@ -5,6 +5,13 @@
 {{ $projectsActive := hasPrefix $cur "/projects/" }}
 {{ $experienceActive := hasPrefix $cur "/experience/" }}
 
+<!-- Hidden until focused, so keyboard users can jump past the navigation. Every layout's <main> has id="main". -->
+<a
+  href="#main"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-6 focus:py-3 primary on-primary-text label-large corner-full"
+  >Skip to content</a
+>
+
 <nav class="flex flex-row m-6">
   <div class="flex-1">
     <span class="flex-1 title-large">
@@ -93,15 +100,15 @@
 
   <button
     id="mobile-nav-button"
-    aria-label="Navigation Button"
+    aria-label="Menu"
     aria-expanded="false"
     aria-controls="mobile-nav"
     class="lg:hidden"
   >
     <svg
       class="on-surface-fill"
+      aria-hidden="true"
       version="1.1"
-      id="icon"
       xmlns="http://www.w3.org/2000/svg"
       x="0px"
       y="0px"
@@ -232,5 +239,13 @@
       const hidden = mobileNav.classList.toggle('hidden')
       mobileNavButton.setAttribute('aria-expanded', String(!hidden))
     }
+
+    // Escape closes the open menu and hands focus back to the button that opened it.
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || mobileNav.classList.contains('hidden')) return
+      mobileNav.classList.add('hidden')
+      mobileNavButton.setAttribute('aria-expanded', 'false')
+      mobileNavButton.focus()
+    })
   })()
 </script>
