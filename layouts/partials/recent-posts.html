@@ -1,0 +1,7 @@
+<!-- prettier-ignore -->
+{{- /* The three newest blog posts, including those in series subsections, for the home and
+projects pages. Posts flagged `deprecated` in front matter are left out. */ -}}
+{{ $posts := where (where site.RegularPages "Section" "blog") "Params.deprecated" "eq" nil }}
+<div class="grid gap-6 grid-cols-1 lg:grid-cols-12 mt-8">
+  {{ range $posts.ByDate.Reverse | first 3 }} {{ partial "blog-card.html" . }} {{ end }}
+</div>
