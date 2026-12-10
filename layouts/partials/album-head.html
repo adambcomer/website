@@ -30,12 +30,12 @@ than the width keeps portrait covers small too. */}}
   {{ end }}
 {{ end }}
 {{ $date := "" }}
-{{ with .Params.date }}{{ $date = (time.AsTime .).Format "2006-01-02" }}{{ end }}
+{{ with .Date }}{{ $date = .Format "2006-01-02" }}{{ end }}
 
 <head>
   <meta charset="utf-8" />
   <title>{{ .Title }}</title>
-  <meta name="description" content="{{ .Params.description }}" />
+  <meta name="description" content="{{ .Description }}" />
   <link rel="canonical" href="{{ $canonical }}" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -43,7 +43,7 @@ than the width keeps portrait covers small too. */}}
   <meta property="og:site_name" content="Adam Comer" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="{{ .Title }}" />
-  <meta property="og:description" content="{{ .Params.description }}" />
+  <meta property="og:description" content="{{ .Description }}" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="{{ $canonical }}" />
   <meta property="og:image" content="{{ $ogImage }}" />
@@ -53,7 +53,7 @@ than the width keeps portrait covers small too. */}}
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{{ .Title }}" />
-  <meta name="twitter:description" content="{{ .Params.description }}" />
+  <meta name="twitter:description" content="{{ .Description }}" />
   <meta name="twitter:image" content="{{ $ogImage }}" />
   <meta name="twitter:image:alt" content="{{ $cover.alt }}" />
 
@@ -65,7 +65,7 @@ than the width keeps portrait covers small too. */}}
       "@type": "ImageGallery",
       "@id": "{{ $canonical }}",
       "name": "{{ .Title }}",
-      "description": "{{ .Params.description }}",
+      "description": "{{ .Description }}",
       "url": "{{ $canonical }}",
       "inLanguage": "en-US",
       {{ with $date }}"datePublished": "{{ . }}",{{ end }}

@@ -10,7 +10,7 @@
 <head>
   <meta charset="utf-8" />
   <title>{{ .Title }} | Adam Comer</title>
-  <meta name="description" content="{{ .Params.description }}" />
+  <meta name="description" content="{{ .Description }}" />
   <link rel="canonical" href="{{ $canonical }}" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -19,7 +19,7 @@
   <meta property="og:site_name" content="Adam Comer" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="{{ .Title }}" />
-  <meta property="og:description" content="{{ .Params.description }}" />
+  <meta property="og:description" content="{{ .Description }}" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="{{ $canonical }}" />
   <meta property="og:image" content="{{ $cover.Permalink }}" />
@@ -32,7 +32,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{{ .Title }}" />
-  <meta name="twitter:description" content="{{ .Params.description }}" />
+  <meta name="twitter:description" content="{{ .Description }}" />
   <meta name="twitter:image" content="{{ $cover.Permalink }}" />
   <meta name="twitter:image:alt" content="{{ .Params.imageAlt }}" />
 
@@ -45,7 +45,7 @@
         "@id": "{{ $canonical }}"
       },
       "headline": "{{ .Title }}",
-      "description": "{{ .Params.description }}",
+      "description": "{{ .Description }}",
       "image": {
         "@type": "ImageObject",
         "url": "{{ $cover.Permalink }}",

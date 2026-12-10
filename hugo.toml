@@ -1,5 +1,5 @@
 baseURL = 'https://adambcomer.com/'
-languageCode = 'en-us'
+locale = 'en-us'
 # Lets Hugo fall back to the last git commit date for pages with no date in
 # front matter, so every sitemap entry carries a <lastmod>.
 enableGitInfo = true
@@ -20,9 +20,6 @@ publishDate = ['createDate', 'publishDate', 'date']
 enable = true
 [[build.cachebusters]]
 source = 'assets/notwatching/hugo_stats\.json'
-target = 'css'
-[[build.cachebusters]]
-source = '(postcss|tailwind)\.config\.js'
 target = 'css'
 [module]
 [[module.mounts]]

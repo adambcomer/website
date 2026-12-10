@@ -4,7 +4,6 @@
   "description": "",
   "license": "ISC",
   "author": "Adam Comer",
-  "main": "tailwind.config.js",
   "scripts": {
     "dev": "hugo server",
     "format": "oxfmt .",
@@ -12,7 +11,6 @@
   },
   "dependencies": {
     "@tailwindcss/cli": "4.3.5",
-    "@tailwindcss/typography": "0.5.20",
     "oxfmt": "0.82.0",
     "tailwindcss": "4.3.5"
   }
