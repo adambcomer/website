@@ -24,7 +24,9 @@ Simple Database" series), photography albums, and experience/projects pages.
   arguments
 - `make convert-images DIR=<src> DEST=<dir> [OUT=<json>]` — run the photo pipeline (see below)
 - `npm run format` — format the codebase with `oxfmt` (config in `.oxfmtrc.json`: no semicolons,
-  single quotes, no trailing commas, prose-wrap always); no `make` target for this
+  single quotes, no trailing commas, prose-wrap always); no `make` target for this. It also reflows
+  Markdown and HTML templates, so template code that must not be wrapped needs guarding (see the
+  `prettier-ignore` comment and comma-joined srcsets in `layouts/_markup/render-image.html`)
 
 There is no test suite or linter beyond `oxfmt` formatting.
 
@@ -43,6 +45,10 @@ Hugo's `css.TailwindCSS` pipe and inlined into `<head>` through a `templates.Def
 `headline-small`, `title-large`, `body-large`, `label-large` are custom Material Design 3
 tokens/typography utilities defined in the `material/*.css` files, not stock Tailwind classes.
 
+`hugo_stats.json` is checked in. Any build after a layout's classes change regenerates it, and the
+regenerated file belongs in the same change; otherwise Tailwind's class list falls out of step with
+the layouts.
+
 **Content-type-driven layouts**: Hugo selects layouts by content section and an explicit `layout:`
 front matter key, not by convention alone. Each content section under `content/` has a matching
 directory under `layouts/`:
@@ -52,15 +58,32 @@ directory under `layouts/`:
 - `content/blog/simple-database/*` → `layouts/blog/simple-database/section.html` for the series
   index (front matter: `layout: simple-database`), individual posts still use
   `layouts/blog/post.html`
-- `content/photography/**/_index.md` (year/month sections) → `layouts/photography/year.html` /
-  `section.html`; leaf albums use `layouts/photography/album.html`, which reads a `photos` JSON
-  resource (see below) rather than page bundle images
+- `content/blog/_index.md` → `layouts/blog/section.html`, which hardcodes a card for the
+  simple-database series and lists the other posts
+- Every photography page is a section `_index.md`, not a leaf page: `content/photography/_index.md`
+  uses `layouts/photography/section.html`, year pages (`<year>/_index.md`, `layout: year`) use
+  `year.html`, and month albums (`<year>/<month>/_index.md`, `layout: album`) use `album.html`. An
+  album's `photos:` front matter is an `assets/`-relative path to its `photos.json` (see below), and
+  `header`/`subheader` drive its headings and its `llms.txt` entry
 - Root pages (`experience.md`, `projects.md`, `_index.md`, `404.md`) map to `layouts/page/*.html`
 
 **Photography albums**: each album under `assets/photography/<year>/<month>/photos.json` is a JSON
 array of pre-generated `<picture>` source sets (srcset per image type, dimensions, alt/caption text)
 that `layouts/photography/album.html` unmarshals and renders directly — photos are not processed
 through Hugo image pipelines at build time the way blog cover images are.
+
+**Front matter dates**: blog posts use `createDate`/`updateDate` rather than Hugo's
+`date`/`lastmod`. The `[frontmatter]` block in `hugo.toml` maps them (falling back to git commit
+dates via `enableGitInfo`), which drives sorting and sitemap `<lastmod>`. `archetypes/default.md` is
+Hugo's stock TOML archetype and matches none of the site's YAML front matter, so copy an existing
+page in the same section instead of running `hugo new`.
+
+**`/llms.txt`**: a custom `llms` output format on the home page (see `hugo.toml`), rendered by
+`layouts/home.llms.txt` from the content tree. Every page's `description` front matter becomes its
+entry, so new posts and albums need a real `description`.
+
+**Redirects**: `static/_redirects` holds 301s in Cloudflare Pages format (old `.html` URLs, project
+subdomains, removed photo pages). Add an entry whenever a page is moved or removed.
 
 **Head/meta partials**: `layouts/partials/head.html` is the general `<head>` (OpenGraph, JSON-LD
 Person schema, Google Fonts, CSS). Blog posts and albums use their own head variants
@@ -70,7 +93,12 @@ new content types instead of assuming `head.html` covers everything.
 **Images**: Hugo's image processing (`resources.Get` + `.Fill`/`.Resize`) is used for portrait and
 blog cover images throughout layouts, generating resized/cropped variants cached under
 `resources/_gen/`. `resources/` and `public/` are gitignored build artifacts — never hand-edit files
-there.
+there. Blog cover images (`image:` front matter) are resolved with `resources.Get`, so they live
+under `assets/images/`. Images inside post Markdown go through the render hook
+`layouts/_markup/render-image.html`, which turns them into a responsive avif/jpeg `<picture>`. It
+resolves the path against the page's resources first, then an ancestor section's (in-content blog
+images live in `content/blog/images/`, so they are resources of the `/blog` section), then
+`assets/`.
 
 **Blog content typography**: prose rendering (headings, paragraphs, lists, code blocks, images)
 inside blog `.Content` is styled via `.blog-content` rules in `assets/main.css`, not Tailwind's
