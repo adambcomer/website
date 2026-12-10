@@ -4,6 +4,14 @@
 @import './fonts.css';
 @import './material/theme.css';
 
+/* Tailwind's preflight applies these to <html> and to code/pre/kbd/samp, so text
+   without a Material typescale class (blog and album prose, inline code) still
+   gets the site's fonts rather than the system stack. */
+@theme {
+  --font-sans: 'Roboto', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, monospace;
+}
+
 @layer base {
   :root {
     color-scheme: light dark;
@@ -81,7 +89,6 @@
 }
 
 .blog-content pre {
-  font-family: 'Roboto Mono' !important;
   margin-top: 24px;
   padding: 16px 32px;
   overflow-x: auto;
