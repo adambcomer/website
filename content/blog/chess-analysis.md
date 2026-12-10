@@ -3,7 +3,7 @@ layout: post
 title: 'Relationship Between Chess Opening Knowledge and Player Rating'
 description:
   'How does knowledge of Chess Openings relate to player rating? In this analysis, I investigate the
-  use Book Openings and Master Games with a sample of 20,000 public Lichess Games.'
+  use of Book Openings and Master Games with a sample of 20,000 public Lichess Games.'
 canonical: https://adambcomer.com/blog/chess-analysis/
 author: 'Adam Comer'
 updateDate: 2021-08-08T18:38:55+0000
