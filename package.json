@@ -11,9 +11,9 @@
     "build": "hugo --minify"
   },
   "dependencies": {
-    "@tailwindcss/cli": "4.3.3",
+    "@tailwindcss/cli": "4.3.5",
     "@tailwindcss/typography": "0.5.20",
-    "oxfmt": "0.74.0",
-    "tailwindcss": "4.3.3"
+    "oxfmt": "0.82.0",
+    "tailwindcss": "4.3.5"
   }
 }
