@@ -1,4 +1,4 @@
-.PHONY: install dev build serve sync-originals upload-images convert-images
+.PHONY: install dev build serve clean sync-originals upload-images convert-images
 
 install:
 	npm install
