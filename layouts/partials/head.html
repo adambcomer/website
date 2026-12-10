@@ -7,7 +7,12 @@
   <meta charset="utf-8" />
   <title>{{ .Title }}</title>
   <meta name="description" content="{{ .Description }}" />
+  {{- /* Set `noindex` in front matter (the 404 page) to keep a page out of search results; such a
+  page has no canonical URL of its own. */ -}} {{ if .Params.noindex }}
+  <meta name="robots" content="noindex" />
+  {{ else }}
   <link rel="canonical" href="{{ $canonical }}" />
+  {{ end }}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="alternate" type="application/rss+xml" title="Adam Comer — Blog" href="{{ $rss }}" />
