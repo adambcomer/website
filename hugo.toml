@@ -15,6 +15,18 @@ date = ['createDate', 'date', 'publishDate']
 lastmod = ['updateDate', 'lastmod', 'createDate', 'date', ':git']
 publishDate = ['createDate', 'publishDate', 'date']
 
+# /llms.txt (https://llmstxt.org): a Markdown index of the site for LLMs,
+# generated from the content tree by layouts/home.llms.txt.
+[outputFormats.llms]
+baseName = 'llms'
+isPlainText = true
+mediaType = 'text/plain'
+notAlternative = true
+root = true
+
+[outputs]
+home = ['html', 'rss', 'llms']
+
 [build]
 [build.buildStats]
 enable = true

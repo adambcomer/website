@@ -1,0 +1,47 @@
+{{- /*
+  /llms.txt, following the https://llmstxt.org format: an H1, a blockquote summary, then H2
+  sections of `- [name](url): notes` links. Built from page front matter, so new posts and albums
+  appear automatically. Photography goes under "Optional", which tools may skip for brevity.
+*/ -}}
+{{- $blog := site.GetPage "/blog" -}}
+{{- $series := site.GetPage "/blog/simple-database" -}}
+{{- $photography := site.GetPage "/photography" -}}
+# {{ site.Title }}
+
+> {{ .Description }}
+
+This is Adam Comer's personal website: his work experience, side projects, technical writing, and
+photography. His code is on GitHub at https://github.com/adambcomer, and he is on LinkedIn at
+https://www.linkedin.com/in/adambcomer.
+
+## About
+
+- [Home]({{ .Permalink }}): Overview of Adam's background, languages, and tools
+{{- with site.GetPage "/experience" }}
+- [{{ .LinkTitle }}]({{ .Permalink }}): {{ .Description }}
+{{- end }}
+{{- with site.GetPage "/projects" }}
+- [{{ .LinkTitle }}]({{ .Permalink }}): {{ .Description }}
+{{- end }}
+- [Resume]({{ "resume.pdf" | absURL }}): Adam's resume as a PDF
+
+## Blog
+{{ range $blog.RegularPages.ByDate.Reverse }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+{{- end }}
+
+## {{ $series.LinkTitle }}
+
+{{ $series.Description }}
+{{ range $series.RegularPages.ByDate }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+{{- end }}
+
+## Optional
+
+- [{{ $photography.LinkTitle }}]({{ $photography.Permalink }}): {{ $photography.Description }}
+{{- range $photography.Sections.ByTitle.Reverse }}
+{{- range .Sections.ByDate.Reverse }}
+- [{{ .LinkTitle }}, {{ .Params.subheader }}]({{ .Permalink }}): {{ .Description }}
+{{- end }}
+{{- end }}
