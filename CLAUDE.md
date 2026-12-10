@@ -82,6 +82,13 @@ page in the same section instead of running `hugo new`.
 `layouts/home.llms.txt` from the content tree. Every page's `description` front matter becomes its
 entry, so new posts and albums need a real `description`.
 
+**RSS feeds**: `/index.xml` and `/blog/index.xml` both list every blog post, series posts included,
+through the shared `layouts/partials/rss.xml` (called from `layouts/home.rss.xml` and
+`layouts/blog/section.rss.xml`). Hugo's built-in feeds would leave out posts in subsections and
+include non-blog pages. Blog post cards are rendered by `layouts/partials/blog-card.html`, and the
+home and projects pages show the three newest non-`deprecated` posts via
+`layouts/partials/recent-posts.html`.
+
 **Redirects**: `static/_redirects` holds 301s in Cloudflare Pages format (old `.html` URLs, project
 subdomains, removed photo pages). Add an entry whenever a page is moved or removed.
 
