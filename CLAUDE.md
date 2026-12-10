@@ -93,7 +93,7 @@ home and projects pages show the three newest non-`deprecated` posts via
 subdomains, removed photo pages). Add an entry whenever a page is moved or removed.
 
 **Head/meta partials**: `layouts/partials/head.html` is the general `<head>` (OpenGraph, JSON-LD
-Person schema, Google Fonts, CSS). Blog posts and albums use their own head variants
+Person schema, font preload, CSS). Blog posts and albums use their own head variants
 (`blog-post-head.html`, `album-head.html`) for content-specific meta tags — check these when adding
 new content types instead of assuming `head.html` covers everything.
 
@@ -106,6 +106,12 @@ under `assets/images/`. Images inside post Markdown go through the render hook
 resolves the path against the page's resources first, then an ancestor section's (in-content blog
 images live in `content/blog/images/`, so they are resources of the `/blog` section), then
 `assets/`.
+
+**Fonts**: Roboto and Roboto Mono are self-hosted from the `@fontsource-variable` npm packages.
+`hugo.toml` mounts their weight-axis woff2 files to `/fonts/<family>/`, and `assets/fonts.css`
+declares them with absolute URLs, since the CSS is inlined and relative URLs would resolve against
+each page. `fonts.css` was generated from the packages' `wght.css`/`wght-italic.css`, so regenerate
+it after upgrading them. Each head partial preloads the latin Roboto file.
 
 **Blog content typography**: prose rendering (headings, paragraphs, lists, code blocks, images)
 inside blog `.Content` is styled via `.blog-content` rules in `assets/main.css`, not Tailwind's

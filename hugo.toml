@@ -38,6 +38,19 @@ target = 'css'
 source = 'assets'
 target = 'assets'
 [[module.mounts]]
+source = 'static'
+target = 'static'
+# Self-hosted fonts (see assets/fonts.css). Only the weight-axis files are
+# published; fontsource also ships width-axis and static-instance files.
+[[module.mounts]]
+files = ['*-wght-*.woff2']
+source = 'node_modules/@fontsource-variable/roboto/files'
+target = 'static/fonts/roboto'
+[[module.mounts]]
+files = ['*-wght-*.woff2']
+source = 'node_modules/@fontsource-variable/roboto-mono/files'
+target = 'static/fonts/roboto-mono'
+[[module.mounts]]
 disableWatch = true
 source = 'hugo_stats.json'
 target = 'assets/notwatching/hugo_stats.json'

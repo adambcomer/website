@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @source "hugo_stats.json";
 
+@import './fonts.css';
 @import './material/theme.css';
 
 @layer base {
@@ -27,14 +28,6 @@
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
   }
-}
-
-.material-symbols-outlined {
-  font-variation-settings:
-    'FILL' 1,
-    'wght' 400,
-    'GRAD' 0,
-    'opsz' 24;
 }
 
 .blog-content h2 {

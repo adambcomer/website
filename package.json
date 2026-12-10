@@ -10,6 +10,8 @@
     "build": "hugo --minify"
   },
   "dependencies": {
+    "@fontsource-variable/roboto": "5.3.1",
+    "@fontsource-variable/roboto-mono": "5.3.1",
     "@tailwindcss/cli": "4.3.5",
     "oxfmt": "0.82.0",
     "tailwindcss": "4.3.5"
